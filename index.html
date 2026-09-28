@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>24/7 Naloxone Stand Box Locations — Alameda County</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Naloxone Stand Box Locations — Alameda County</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <style>
@@ -18,13 +18,14 @@
     --accent:#E85DAE;
   }
   *{box-sizing:border-box;}
-  html,body{margin:0;padding:0;height:100%;}
+  html,body{margin:0;padding:0;height:100%;-webkit-text-size-adjust:100%;}
   body{
     font-family:'Helvetica Neue',Arial,sans-serif;
     background:var(--mist);
     color:var(--ink);
     display:flex;
     flex-direction:column;
+    height:100vh;height:100dvh;
   }
   header{
     background:linear-gradient(135deg,var(--plum) 0%, var(--violet) 55%, var(--magenta) 100%);
@@ -76,7 +77,7 @@
   }
   .toolbar input[type="text"]{
     flex:1 1 220px;
-    padding:9px 12px;
+    padding:10px 12px;font-size:16px;
     border:1px solid var(--line);
     border-radius:8px;
     font-size:14px;
@@ -174,11 +175,60 @@
     text-align:center;
     line-height:1.5;
   }
+
+  .badges{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px;}
+  .badges .site-tag{margin-top:0;}
+  .tag-247{background:#1F7A4D;}
+  .tag-new{background:#E8A400;color:#2A1240;}
+  .tag-worker{background:#fff;color:#1F7A4D;border:1px solid #1F7A4D;}
+  .legend{display:flex;flex-wrap:wrap;gap:14px;align-items:center;padding:8px 20px;background:var(--mist);border-bottom:1px solid var(--line);font-size:12px;color:#4a3a5c;}
+  .legend .site-tag{margin:0 6px 0 0;}
+  .box-list{margin:6px 0 4px;padding:0;list-style:none;font-size:12px;line-height:1.4;}
+  .box-list li{margin-bottom:4px;}
+  .box-list .h247{color:#1F7A4D;font-weight:700;}
+  .footnote{font-size:11px;color:#6b5680;margin:2px 0 6px;}
+  .pin-247{background:linear-gradient(135deg,#1F7A4D,#2FA36B)!important;}
   .leaflet-popup-content-wrapper{border-radius:10px;}
-  @media (max-width:760px){
-    .layout{flex-direction:column;}
-    .sidebar{width:100%; height:200px; border-left:none; border-top:1px solid var(--line);}
-    #map{height:calc(100% - 200px);}
+  .filters{display:flex;flex-wrap:wrap;gap:8px;}
+  .filter-btn{min-height:36px;}
+  .sidebar{width:340px;}
+  .leaflet-popup-content{margin:12px 14px;}
+
+  /* iPad portrait / small tablets and phones: stack; the page scrolls naturally */
+  @media (max-width:900px){
+    body{height:auto;min-height:100dvh;}
+    .layout{flex-direction:column;flex:none;}
+    #map{flex:none;width:100%;height:55dvh;min-height:320px;max-height:640px;}
+    .sidebar{width:100%;height:auto;max-height:none;border-left:none;border-top:1px solid var(--line);overflow:visible;}
+    .site-card{padding:14px 16px;}
+  }
+  /* phones */
+  @media (max-width:600px){
+    header{padding:16px 16px 14px;}
+    header p{font-size:13px;}
+    .badge{margin-top:8px;}
+    .toolbar{padding:10px 12px;gap:8px;}
+    .toolbar input[type="text"]{flex:1 1 100%;}
+    .filters{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;width:100%;padding-bottom:4px;scrollbar-width:none;}
+    .filters::-webkit-scrollbar{display:none;}
+    .filter-btn{flex:0 0 auto;min-height:40px;padding:8px 14px;}
+    .legend{padding:8px 12px;gap:6px 12px;font-size:11.5px;}
+    #map{height:50dvh;min-height:280px;}
+    footer{padding:12px 16px calc(12px + env(safe-area-inset-bottom));}
+  }
+  /* short landscape phones: map + list side by side, compact chrome */
+  @media (max-height:520px) and (orientation:landscape){
+    body{height:auto;}
+    header{padding:8px 16px;} header p,.badge,.legend{display:none;}
+    header h1{font-size:18px;margin:0;}
+    .toolbar{flex-wrap:nowrap;padding:8px 12px;}
+    .toolbar input[type="text"]{flex:0 0 200px;padding:7px 10px;}
+    .filters{flex-wrap:nowrap;overflow-x:auto;flex:1;min-width:0;scrollbar-width:none;}
+    .filters::-webkit-scrollbar{display:none;}
+    .filter-btn{flex:0 0 auto;min-height:34px;padding:6px 12px;}
+    .layout{flex-direction:row;}
+    #map{flex:1;width:auto;min-width:0;height:calc(100dvh - 100px);min-height:220px;max-height:none;}
+    .sidebar{width:300px;flex:none;height:calc(100dvh - 100px);min-height:220px;overflow-y:auto;border-top:none;border-left:1px solid var(--line);}
   }
 </style>
 </head>
@@ -186,22 +236,35 @@
 
 <header>
   <span class="badge">Alameda County · Public Health Resource</span>
-  <h1>24/7 Public-Access Naloxone (NSB) Locations</h1>
-  <p>Free naloxone is available to anyone, any time, from Naloxone Stand Boxes across Alameda County. Recognize the signs of an opioid overdose. Carry naloxone. Save a life.</p>
+  <h1>Public-Access Naloxone (NSB) Locations</h1>
+  <p>Free naloxone is available to anyone from Naloxone Stand Boxes across Alameda County. Look for the green 24/7 tag to find boxes you can reach any time; all others follow the site's open hours. Recognize the signs of an opioid overdose. Carry naloxone. Save a life.</p>
 </header>
 
 <div class="toolbar">
   <input type="text" id="searchBox" placeholder="Search by name, city, or zip…" />
+  <div class="filters">
   <button class="filter-btn active" data-city="all">All Cities</button>
+  <button class="filter-btn" data-city="__247">24/7 only</button>
+  <button class="filter-btn" data-city="__new">New sites</button>
   <button class="filter-btn" data-city="Oakland">Oakland</button>
   <button class="filter-btn" data-city="Berkeley">Berkeley</button>
   <button class="filter-btn" data-city="Alameda">Alameda</button>
   <button class="filter-btn" data-city="Hayward">Hayward</button>
   <button class="filter-btn" data-city="San Leandro">San Leandro</button>
   <button class="filter-btn" data-city="Fremont">Fremont</button>
+  <button class="filter-btn" data-city="Newark">Newark</button>
+  <button class="filter-btn" data-city="Dublin">Dublin</button>
   <button class="filter-btn" data-city="Pleasanton">Pleasanton</button>
+  <button class="filter-btn" data-city="Livermore">Livermore</button>
+  </div>
 </div>
 
+<div class="legend">
+  <span><span class="site-tag tag-247">24/7</span>Box accessible any time</span>
+  <span><span class="site-tag tag-worker">Ask staff</span>24/7, but ask a worker for access</span>
+  <span><span class="site-tag tag-new">New</span>Newly added site</span>
+  <span>Sites without a green tag: use during the hours shown</span>
+</div>
 <div class="layout">
   <div id="map"></div>
   <div class="sidebar">
@@ -211,40 +274,1239 @@
 </div>
 
 <footer>
-  Source: Alameda County 24/7 Public-Access Naloxone Locations flyer. Coordinates verified per site — tap "Get Directions" for turn-by-turn routing.<br>
+  Source: HEPPAC Naloxone Stand Box (NSB) list, updated September 2026. Tap "Get Directions" for turn-by-turn routing.<br>
   Overdose signs: unresponsive, slow/no breathing, blue lips or fingertips, gurgling sounds. Call 911, give naloxone, stay until help arrives.
 </footer>
 
 <script>
 const sites = [
-  {name:"Baywell Health: West Oakland Clinic", addr:"700 Adeline St, Oakland, CA 94607", note:"Outside of front entrance", city:"Oakland", lat:37.804153, lng:-122.287466},
-  {name:"EOCP: Crossroad Shelter", addr:"7515 International Blvd, Oakland, CA 94607", note:"Outside of front entrance", city:"Oakland", lat:37.758017, lng:-122.185406},
-  {name:"Highland Hospital: Emergency Department", addr:"1411 E. 31st St, Oakland, CA 94602", note:"Outside of ED entrance", city:"Oakland", lat:37.798902, lng:-122.232134},
-  {name:"HEPPAC: Foothill & Havenscourt", addr:"5323 Foothill Blvd, Oakland, CA 94601", note:"Outside of building", city:"Oakland", lat:37.772419, lng:-122.200168},
-  {name:"HEPPAC: Havenscourt Blvd", addr:"2816 Havenscourt Blvd, Oakland, CA 94605", note:"Outside of building", city:"Oakland", lat:37.770002, lng:-122.181795},
-  {name:"Roots Community Health", addr:"9925 International Blvd, Oakland, CA 94603", note:"Front of building", city:"Oakland", lat:37.743225, lng:-122.169935},
-  {name:"Roots Community Health (84th & International)", addr:"84th Ave & International Blvd, Oakland, CA 94621", note:"Outside on sidewalk", city:"Oakland", lat:37.754054, lng:-122.177788},
-  {name:"St. Mary's Center", addr:"925 Brockhurst St, Oakland, CA 94608", note:"Outside on sidewalk", city:"Oakland", lat:37.822855, lng:-122.277051},
-  {name:"St. Vincent de Paul: San Pablo Ave", addr:"2272 San Pablo Ave, Oakland, CA 94612", note:"Outside of entrance", city:"Oakland", lat:37.813125, lng:-122.273932},
-  {name:"St. Vincent de Paul: 23rd St", addr:"675 23rd St, Oakland, CA 94612", note:"Outside of entrance", city:"Oakland", lat:37.813417, lng:-122.273294},
-  {name:"Berkeley Public Library: Central", addr:"2090 Kittredge St, Berkeley, CA 94704", note:"Front of library", city:"Berkeley", lat:37.868151, lng:-122.268463},
-  {name:"Berkeley Public Library: North Branch", addr:"1170 The Alameda, Berkeley, CA 94701", note:"Front of library", city:"Berkeley", lat:37.885456, lng:-122.275454},
-  {name:"Berkeley Public Library: Tarea Hall Pittman Branch", addr:"1901 Russell St, Berkeley, CA 94703", note:"Front of library", city:"Berkeley", lat:37.856408, lng:-122.271037},
-  {name:"Berkeley Public Library: Claremont Branch", addr:"2940 Benvenue Ave, Berkeley, CA 94705", note:"Front of library", city:"Berkeley", lat:37.856613, lng:-122.254357},
-  {name:"Berkeley Public Library: West Branch", addr:"1125 University Ave, Berkeley, CA 94702", note:"Front of library", city:"Berkeley", lat:37.869562, lng:-122.290914},
-  {name:"Berkeley Free Clinic", addr:"830 University Ave, Berkeley, CA 94710", note:"On sidewalk of front entrance", city:"Berkeley", lat:37.867822, lng:-122.297261},
-  {name:"Alameda Hospital: Emergency Department", addr:"2070 Clinton Ave, Alameda, CA 94501", note:"Outside of ED entrance", city:"Alameda", lat:37.762888, lng:-122.254178},
-  {name:"CSU East Bay", addr:"1901 Harder Rd, Hayward, CA 94542", note:"Outside breezeway of Calaveras Residence and Lassen Hall", city:"Hayward", lat:37.652513, lng:-122.052345},
-  {name:"Cronin House", addr:"2575 Depot Road, Hayward, CA 94545", note:"Outside of facility", city:"Hayward", lat:37.639519, lng:-122.114021},
-  {name:"MedMark", addr:"795 Fletcher Lane, Hayward, CA 94544", note:"Outside of dosing door", city:"Hayward", lat:37.665421, lng:-122.080305},
-  {name:"Chabot College: Student Health Center", addr:"25555 Hesperian Blvd, Building 2300, Hayward, CA 94545", note:"Outside Health Center", city:"Hayward", lat:37.642408, lng:-122.105634},
-  {name:"REACH Ashland Youth Center", addr:"16335 E. 14th St, San Leandro, CA 94578", note:"Outside of rear entrance", city:"San Leandro", lat:37.695499, lng:-122.115430},
-  {name:"Cherry Hill Sobering", addr:"15480 Foothill Blvd, San Leandro, CA 94578", note:"Outside of front entrance", city:"San Leandro", lat:37.709444, lng:-122.119557},
-  {name:"Haller's Medical Supply", addr:"4067 Peralta Blvd, Fremont, CA 94536", note:"Outside of front entrance", city:"Fremont", lat:37.557558, lng:-122.007581},
-  {name:"Stanford Health Care Tri-Valley: Emergency Dept.", addr:"5555 West Las Positas Blvd, Pleasanton, CA 94588", note:"Outside of emergency department", city:"Pleasanton", lat:37.694153, lng:-121.880277}
+ {
+  "name": "Alameda County Library: Fremont Main Library",
+  "addr": "2400 Stevenson Blvd, Fremont, CA 94538",
+  "city": "Fremont",
+  "lat": 37.552842,
+  "lng": -121.970537,
+  "isNew": true,
+  "is247": false,
+  "worker": false,
+  "boxes": [
+   {
+    "where": "Inside lobby rotunda",
+    "hours": "Mon & Tue 12–8pm · Wed & Thu 11am–6pm · Fri & Sat 10am–5pm · Sun 1–5pm"
+   }
+  ]
+ },
+ {
+  "name": "Cherry Hill Sobering",
+  "addr": "15480 Foothill Blvd, San Leandro, CA 94578",
+  "city": "San Leandro",
+  "lat": 37.709444,
+  "lng": -122.119557,
+  "isNew": false,
+  "is247": true,
+  "worker": false,
+  "boxes": [
+   {
+    "where": "Outside on sidewalk",
+    "hours": "24/7"
+   }
+  ]
+ },
+ {
+  "name": "CSU East Bay",
+  "addr": "1901 Harder Rd, Hayward, CA 94542",
+  "city": "Hayward",
+  "lat": 37.652513,
+  "lng": -122.052345,
+  "isNew": false,
+  "is247": true,
+  "worker": false,
+  "boxes": [
+   {
+    "where": "Student Housing, breezeway of Calaveras Residence and Lassen Hall",
+    "hours": "24/7"
+   }
+  ]
+ },
+ {
+  "name": "Baywell Health: West Oakland Clinic",
+  "addr": "700 Adeline St, Oakland, CA 94607",
+  "city": "Oakland",
+  "lat": 37.804153,
+  "lng": -122.287466,
+  "isNew": false,
+  "is247": false,
+  "worker": false,
+  "boxes": [
+   {
+    "where": "Outside front entrance",
+    "hours": ""
+   }
+  ]
+ },
+ {
+  "name": "Dorothy Day House",
+  "addr": "1931 Center St, Berkeley, CA 94704",
+  "city": "Berkeley",
+  "lat": 37.869846,
+  "lng": -122.272079,
+  "isNew": true,
+  "is247": false,
+  "worker": false,
+  "boxes": [
+   {
+    "where": "Inside facility",
+    "hours": "Every day 9am–5pm"
+   }
+  ]
+ },
+ {
+  "name": "EOCP: Crossroads Shelter",
+  "addr": "7515 International Blvd, Oakland, CA 94621",
+  "city": "Oakland",
+  "lat": 37.758017,
+  "lng": -122.185406,
+  "isNew": false,
+  "is247": true,
+  "worker": false,
+  "boxes": [
+   {
+    "where": "Outside of facility",
+    "hours": "24/7"
+   }
+  ]
+ },
+ {
+  "name": "Second Chance: Tri-Cities Center",
+  "addr": "6330 Thornton Ave, Newark, CA 94560",
+  "city": "Newark",
+  "lat": 37.534364,
+  "lng": -122.032515,
+  "isNew": true,
+  "is247": false,
+  "worker": false,
+  "boxes": [
+   {
+    "where": "Lobby",
+    "hours": "Mon–Fri 10am–8pm"
+   }
+  ]
+ },
+ {
+  "name": "Second Chance: Hayward Recovery Center",
+  "addr": "107 Jackson St, Hayward, CA 94544",
+  "city": "Hayward",
+  "lat": 37.65806,
+  "lng": -122.086501,
+  "isNew": true,
+  "is247": false,
+  "worker": false,
+  "boxes": [
+   {
+    "where": "Lobby",
+    "hours": "Mon–Fri 10am–8pm"
+   }
+  ]
+ },
+ {
+  "name": "Horizon Treatment Services: Cronin House",
+  "addr": "2575 Depot Rd, Hayward, CA 94545",
+  "city": "Hayward",
+  "lat": 37.639519,
+  "lng": -122.114021,
+  "isNew": false,
+  "is247": true,
+  "worker": false,
+  "boxes": [
+   {
+    "where": "Outside of facility",
+    "hours": "24/7"
+   }
+  ]
+ },
+ {
+  "name": "Santa Rita Jail",
+  "addr": "5325 Broder Blvd, Dublin, CA 94568",
+  "city": "Dublin",
+  "lat": 37.715972,
+  "lng": -121.885597,
+  "isNew": true,
+  "is247": true,
+  "worker": false,
+  "boxes": [
+   {
+    "where": "Inside lobby",
+    "hours": "24/7"
+   }
+  ]
+ },
+ {
+  "name": "Cal-PEP",
+  "addr": "2811 Adeline St, Oakland, CA 94608",
+  "city": "Oakland",
+  "lat": 37.820491,
+  "lng": -122.282351,
+  "isNew": true,
+  "is247": false,
+  "worker": false,
+  "boxes": [
+   {
+    "where": "Inside lobby",
+    "hours": "Mon–Fri 9am–5pm"
+   }
+  ]
+ },
+ {
+  "name": "BOSS: WERC",
+  "addr": "7200 Bancroft Ave, Suite 275, Oakland, CA 94605",
+  "city": "Oakland",
+  "lat": 37.768136,
+  "lng": -122.179319,
+  "isNew": true,
+  "is247": false,
+  "worker": false,
+  "boxes": [
+   {
+    "where": "Lobby (office inside Eastmont Mall)",
+    "hours": "Mon–Fri 9am–5pm"
+   }
+  ]
+ },
+ {
+  "name": "Berkeley Free Clinic",
+  "addr": "830 University Ave, Berkeley, CA 94710",
+  "city": "Berkeley",
+  "lat": 37.867822,
+  "lng": -122.297261,
+  "isNew": false,
+  "is247": true,
+  "worker": false,
+  "boxes": [
+   {
+    "where": "Front of entryway",
+    "hours": "24/7"
+   }
+  ]
+ },
+ {
+  "name": "Options Recovery Services: Oakland",
+  "addr": "1630 10th St, Oakland, CA 94607",
+  "city": "Oakland",
+  "lat": 37.80908,
+  "lng": -122.297541,
+  "isNew": true,
+  "is247": false,
+  "worker": false,
+  "boxes": [
+   {
+    "where": "Lobby",
+    "hours": "Mon–Fri 8:30am–4pm"
+   }
+  ]
+ },
+ {
+  "name": "Alameda County Homeless Action Center",
+  "addr": "2150 Dwight Way, Berkeley, CA 94704",
+  "city": "Berkeley",
+  "lat": 37.864091,
+  "lng": -122.266144,
+  "isNew": true,
+  "is247": false,
+  "worker": false,
+  "boxes": [
+   {
+    "where": "Outside front door",
+    "hours": "Mon–Thu 9am–5pm"
+   }
+  ]
+ },
+ {
+  "name": "Operation Dignity: Northgate Community Cabins",
+  "addr": "555 27th St, Oakland, CA 94612",
+  "city": "Oakland",
+  "lat": 37.8108,
+  "lng": -122.27,
+  "isNew": true,
+  "is247": true,
+  "worker": true,
+  "boxes": [
+   {
+    "where": "Outside of office",
+    "hours": "24/7"
+   }
+  ]
+ },
+ {
+  "name": "Operation Dignity: Mandela Cabins South",
+  "addr": "3502 Mandela Pkwy, Oakland, CA 94608",
+  "city": "Oakland",
+  "lat": 37.825,
+  "lng": -122.2915,
+  "isNew": true,
+  "is247": true,
+  "worker": true,
+  "boxes": [
+   {
+    "where": "Outside of office",
+    "hours": "24/7"
+   }
+  ]
+ },
+ {
+  "name": "Operation Dignity: Mandela Cabins North",
+  "addr": "3501 Mandela Pkwy, Oakland, CA 94608",
+  "city": "Oakland",
+  "lat": 37.8251,
+  "lng": -122.2912,
+  "isNew": true,
+  "is247": true,
+  "worker": true,
+  "boxes": [
+   {
+    "where": "Outside of office",
+    "hours": "24/7"
+   }
+  ]
+ },
+ {
+  "name": "Operation Dignity: Dignity Village",
+  "addr": "2350 5th St, Alameda, CA 94501",
+  "city": "Alameda",
+  "lat": 37.783,
+  "lng": -122.289,
+  "isNew": true,
+  "is247": true,
+  "worker": true,
+  "boxes": [
+   {
+    "where": "Outside office",
+    "hours": "24/7"
+   }
+  ]
+ },
+ {
+  "name": "La Familia",
+  "addr": "1315 Fruitvale Ave, Oakland, CA 94601",
+  "city": "Oakland",
+  "lat": 37.776911,
+  "lng": -122.226333,
+  "isNew": true,
+  "is247": false,
+  "worker": false,
+  "boxes": [
+   {
+    "where": "Inside waiting room",
+    "hours": "Mon 9am–5pm · Tue–Thu 11am–7pm · Fri 9am–5pm"
+   }
+  ]
+ },
+ {
+  "name": "Options Recovery Services: San Leandro",
+  "addr": "1300 E. 14th St, San Leandro, CA 94577",
+  "city": "San Leandro",
+  "lat": 37.725005,
+  "lng": -122.155667,
+  "isNew": true,
+  "is247": false,
+  "worker": false,
+  "boxes": [
+   {
+    "where": "Lobby",
+    "hours": "Mon–Fri 8:30am–4pm"
+   }
+  ]
+ },
+ {
+  "name": "Options Recovery Services: Berkeley (Allston Way)",
+  "addr": "1835 Allston Way, Berkeley, CA 94703",
+  "city": "Berkeley",
+  "lat": 37.868628,
+  "lng": -122.274571,
+  "isNew": true,
+  "is247": false,
+  "worker": false,
+  "boxes": [
+   {
+    "where": "In conference room",
+    "hours": "Mon–Fri 8:30am–4pm"
+   }
+  ]
+ },
+ {
+  "name": "BACS: North County Housing Resource Center",
+  "addr": "2809 Telegraph Ave, Berkeley, CA 94705",
+  "city": "Berkeley",
+  "lat": 37.859357,
+  "lng": -122.259108,
+  "isNew": true,
+  "is247": false,
+  "worker": false,
+  "boxes": [
+   {
+    "where": "Front lobby",
+    "hours": "Every day 8am–5pm"
+   }
+  ]
+ },
+ {
+  "name": "BACS: HEDCO Wellness Center",
+  "addr": "590 B St, Hayward, CA 94541",
+  "city": "Hayward",
+  "lat": 37.669971,
+  "lng": -122.089541,
+  "isNew": true,
+  "is247": false,
+  "worker": false,
+  "boxes": [
+   {
+    "where": "",
+    "hours": "Every day 8:30am–5pm"
+   }
+  ]
+ },
+ {
+  "name": "BACS: Amber House",
+  "addr": "516 31st St, Oakland, CA 94609",
+  "city": "Oakland",
+  "lat": 37.820122,
+  "lng": -122.267497,
+  "isNew": true,
+  "is247": true,
+  "worker": false,
+  "boxes": [
+   {
+    "where": "Inside entry doorway",
+    "hours": "24/7"
+   }
+  ]
+ },
+ {
+  "name": "BACS: Fremont Navigation Center",
+  "addr": "3300 Capitol Ave, Building C, Fremont, CA 94538",
+  "city": "Fremont",
+  "lat": 37.551648,
+  "lng": -121.983702,
+  "isNew": true,
+  "is247": true,
+  "worker": false,
+  "boxes": [
+   {
+    "where": "Community center / common area",
+    "hours": "24/7"
+   }
+  ]
+ },
+ {
+  "name": "BACS: Towne House",
+  "addr": "629 Oakland Ave, Oakland, CA 94611",
+  "city": "Oakland",
+  "lat": 37.820683,
+  "lng": -122.250808,
+  "isNew": true,
+  "is247": false,
+  "worker": false,
+  "boxes": [
+   {
+    "where": "Front lobby",
+    "hours": "Every day 9am–4pm"
+   }
+  ]
+ },
+ {
+  "name": "BACS: South County Wellness Center",
+  "addr": "40963 Grimmer Blvd, Fremont, CA 94538",
+  "city": "Fremont",
+  "lat": 37.532127,
+  "lng": -121.969175,
+  "isNew": true,
+  "is247": false,
+  "worker": false,
+  "boxes": [
+   {
+    "where": "Lobby",
+    "hours": "Every day 8:30am–5pm"
+   }
+  ]
+ },
+ {
+  "name": "Alameda County Public Health Department",
+  "addr": "1100 San Leandro Blvd, San Leandro, CA 94577",
+  "city": "San Leandro",
+  "lat": 37.724687,
+  "lng": -122.161883,
+  "isNew": true,
+  "is247": false,
+  "worker": false,
+  "boxes": [
+   {
+    "where": "First floor lobby",
+    "hours": "Mon–Fri 8am–5pm"
+   }
+  ]
+ },
+ {
+  "name": "REACH Ashland Youth Center",
+  "addr": "16335 E. 14th St, San Leandro, CA 94578",
+  "city": "San Leandro",
+  "lat": 37.695499,
+  "lng": -122.11543,
+  "isNew": false,
+  "is247": true,
+  "worker": false,
+  "boxes": [
+   {
+    "where": "Outside rear entrance",
+    "hours": "24/7"
+   }
+  ]
+ },
+ {
+  "name": "HCEB: Soul Sanctuary",
+  "addr": "1888 Martin Luther King Jr Way, Oakland, CA 94612",
+  "city": "Oakland",
+  "lat": 37.809098,
+  "lng": -122.274101,
+  "isNew": true,
+  "is247": false,
+  "worker": false,
+  "boxes": [
+   {
+    "where": "Lobby",
+    "hours": "Mon–Fri 9am–5pm"
+   }
+  ]
+ },
+ {
+  "name": "First Presbyterian Shelter: South Hayward Parish",
+  "addr": "27287 Patrick Ave, Hayward, CA 94544",
+  "city": "Hayward",
+  "lat": 37.633767,
+  "lng": -122.079494,
+  "isNew": true,
+  "is247": false,
+  "worker": false,
+  "boxes": [
+   {
+    "where": "Outside front check-in table",
+    "hours": "Every day 10am–4pm"
+   }
+  ]
+ },
+ {
+  "name": "Haller's Pharmacy",
+  "addr": "37323 Fremont Blvd, Fremont, CA 94536",
+  "city": "Fremont",
+  "lat": 37.557929,
+  "lng": -122.006649,
+  "isNew": true,
+  "is247": false,
+  "worker": false,
+  "boxes": [
+   {
+    "where": "Inside pharmacy entrance",
+    "hours": "Mon–Fri 9am–7pm · Sat 9am–5pm"
+   }
+  ]
+ },
+ {
+  "name": "Haller's Medical Supply",
+  "addr": "4067 Peralta Blvd, Fremont, CA 94536",
+  "city": "Fremont",
+  "lat": 37.557558,
+  "lng": -122.007581,
+  "isNew": false,
+  "is247": true,
+  "worker": false,
+  "boxes": [
+   {
+    "where": "Outside entrance",
+    "hours": "24/7"
+   }
+  ]
+ },
+ {
+  "name": "Vineyard Resource Center",
+  "addr": "450 N. Livermore Ave, Livermore, CA 94551",
+  "city": "Livermore",
+  "lat": 37.686912,
+  "lng": -121.770997,
+  "isNew": true,
+  "is247": false,
+  "worker": false,
+  "boxes": [
+   {
+    "where": "In lobby",
+    "hours": "Mon–Fri 9am–5pm"
+   }
+  ]
+ },
+ {
+  "name": "Berkeley Public Library: Central Library",
+  "addr": "2090 Kittredge St, Berkeley, CA 94704",
+  "city": "Berkeley",
+  "lat": 37.868151,
+  "lng": -122.268463,
+  "isNew": false,
+  "is247": true,
+  "worker": false,
+  "boxes": [
+   {
+    "where": "Outside front entrance",
+    "hours": "24/7"
+   }
+  ]
+ },
+ {
+  "name": "HEPPAC: Foothill",
+  "addr": "5323 Foothill Blvd, Oakland, CA 94601",
+  "city": "Oakland",
+  "lat": 37.772419,
+  "lng": -122.200168,
+  "isNew": false,
+  "is247": true,
+  "worker": false,
+  "boxes": [
+   {
+    "where": "Outside",
+    "hours": "24/7"
+   }
+  ]
+ },
+ {
+  "name": "HEPPAC: Havenscourt",
+  "addr": "2816 Havenscourt Blvd, Oakland, CA 94605",
+  "city": "Oakland",
+  "lat": 37.770002,
+  "lng": -122.181795,
+  "isNew": false,
+  "is247": true,
+  "worker": false,
+  "boxes": [
+   {
+    "where": "Outside",
+    "hours": "24/7"
+   }
+  ]
+ },
+ {
+  "name": "West Berkeley Family Wellness",
+  "addr": "1900 6th St, Berkeley, CA 94710",
+  "city": "Berkeley",
+  "lat": 37.869258,
+  "lng": -122.298238,
+  "isNew": true,
+  "is247": false,
+  "worker": false,
+  "boxes": [
+   {
+    "where": "Inside center",
+    "hours": "Mon–Fri 8am–5pm"
+   }
+  ]
+ },
+ {
+  "name": "HCEB: Mandela House Program",
+  "addr": "3650 Mandela Pkwy, Oakland, CA 94608",
+  "city": "Oakland",
+  "lat": 37.82744,
+  "lng": -122.289024,
+  "isNew": true,
+  "is247": true,
+  "worker": false,
+  "boxes": [
+   {
+    "where": "Inside gated community, in lobby",
+    "hours": "24/7"
+   }
+  ]
+ },
+ {
+  "name": "Davis Street Primary Care Clinic",
+  "addr": "3081 Teagarden St, San Leandro, CA 94577",
+  "city": "San Leandro",
+  "lat": 37.705502,
+  "lng": -122.152707,
+  "isNew": true,
+  "is247": false,
+  "worker": false,
+  "boxes": [
+   {
+    "where": "Lobby",
+    "hours": "Mon–Fri 8am–6pm"
+   }
+  ]
+ },
+ {
+  "name": "Oakland LGBTQ Community Center",
+  "addr": "3207 Lakeshore Ave, Oakland, CA 94610",
+  "city": "Oakland",
+  "lat": 37.810177,
+  "lng": -122.246064,
+  "isNew": true,
+  "is247": false,
+  "worker": false,
+  "boxes": [
+   {
+    "where": "Lobby",
+    "hours": "Mon & Tue 10am–8:30pm · Wed–Fri 10am–6pm"
+   }
+  ]
+ },
+ {
+  "name": "Pacific Center for Human Growth",
+  "addr": "2130 Center St, Suite 200, Berkeley, CA 94704",
+  "city": "Berkeley",
+  "lat": 37.870379,
+  "lng": -122.26712,
+  "isNew": true,
+  "is247": false,
+  "worker": false,
+  "boxes": [
+   {
+    "where": "Lobby (buzz in at entrance)",
+    "hours": "Mon 9am–6pm · Tue–Thu 9am–7pm · Fri 9am–6pm"
+   }
+  ]
+ },
+ {
+  "name": "Chabot College: Student Health Center",
+  "addr": "25555 Hesperian Blvd, Building 2300, Hayward, CA 94545",
+  "city": "Hayward",
+  "lat": 37.642408,
+  "lng": -122.105634,
+  "isNew": false,
+  "is247": true,
+  "worker": false,
+  "boxes": [
+   {
+    "where": "In front of Health Center",
+    "hours": "24/7"
+   }
+  ]
+ },
+ {
+  "name": "St. Mary's Center",
+  "addr": "925 Brockhurst St, Oakland, CA 94608",
+  "city": "Oakland",
+  "lat": 37.822855,
+  "lng": -122.277051,
+  "isNew": false,
+  "is247": true,
+  "worker": false,
+  "boxes": [
+   {
+    "where": "Outside",
+    "hours": "24/7"
+   }
+  ]
+ },
+ {
+  "name": "Abode Services: Fremont Housing Resource Center",
+  "addr": "4075 Papazian Way, Suite 102, Fremont, CA 94538",
+  "city": "Fremont",
+  "lat": 37.533282,
+  "lng": -121.96183,
+  "isNew": true,
+  "is247": false,
+  "worker": false,
+  "boxes": [
+   {
+    "where": "Inside drop-in center",
+    "hours": "Mon–Fri 8am–5pm"
+   }
+  ]
+ },
+ {
+  "name": "MedMark: Hayward",
+  "addr": "795 Fletcher Ln, Hayward, CA 94544",
+  "city": "Hayward",
+  "lat": 37.665421,
+  "lng": -122.080305,
+  "isNew": false,
+  "is247": true,
+  "worker": false,
+  "boxes": [
+   {
+    "where": "Outside dosing door",
+    "hours": "24/7"
+   }
+  ]
+ },
+ {
+  "name": "BAART Oakland",
+  "addr": "1124 International Blvd, Oakland, CA 94606",
+  "city": "Oakland",
+  "lat": 37.791206,
+  "lng": -122.248572,
+  "isNew": true,
+  "is247": false,
+  "worker": false,
+  "boxes": [
+   {
+    "where": "Behind front desk",
+    "hours": "Mon–Fri 6am–1pm · Sat 7–10:30am · Sun closed"
+   }
+  ]
+ },
+ {
+  "name": "BACH: Mowry III",
+  "addr": "1999 Mowry Ave, Suite F, Fremont, CA 94538",
+  "city": "Fremont",
+  "lat": 37.558112,
+  "lng": -121.980813,
+  "isNew": true,
+  "is247": false,
+  "worker": false,
+  "boxes": [
+   {
+    "where": "Lobby",
+    "hours": "Mon–Fri 9am–5pm"
+   }
+  ]
+ },
+ {
+  "name": "Options Recovery Services: Berkeley (Center St)",
+  "addr": "1931 Center St, Berkeley, CA 94704",
+  "city": "Berkeley",
+  "lat": 37.869846,
+  "lng": -122.272079,
+  "isNew": true,
+  "is247": false,
+  "worker": false,
+  "boxes": [
+   {
+    "where": "Inside main hall",
+    "hours": "Mon–Fri 9am–4pm · closed weekends"
+   }
+  ]
+ },
+ {
+  "name": "Stanford Health Care Tri-Valley: Pleasanton Emergency Dept.",
+  "addr": "5555 W. Las Positas Blvd, Pleasanton, CA 94588",
+  "city": "Pleasanton",
+  "lat": 37.694153,
+  "lng": -121.880277,
+  "isNew": true,
+  "is247": true,
+  "worker": false,
+  "boxes": [
+   {
+    "where": "Outside Emergency Department",
+    "hours": "24/7"
+   }
+  ]
+ },
+ {
+  "name": "Lifeline Treatment Services",
+  "addr": "10429 International Blvd, Oakland, CA 94603",
+  "city": "Oakland",
+  "lat": 37.73962,
+  "lng": -122.167151,
+  "isNew": true,
+  "is247": false,
+  "worker": false,
+  "boxes": [
+   {
+    "where": "Lobby",
+    "hours": "Mon–Fri 6am–2:15pm · Sat 7:45–10:45am"
+   }
+  ]
+ },
+ {
+  "name": "LifeLong: Our Place",
+  "addr": "2577 San Pablo Ave, Oakland, CA 94612",
+  "city": "Oakland",
+  "lat": 37.817061,
+  "lng": -122.275537,
+  "isNew": true,
+  "is247": false,
+  "worker": false,
+  "boxes": [
+   {
+    "where": "In lobby",
+    "hours": "Mon, Tue, Thu, Fri 9am–3pm · Wed 9am–1pm"
+   }
+  ]
+ },
+ {
+  "name": "Trybe: SAP Center",
+  "addr": "1701 E. 19th St, Oakland, CA 94606",
+  "city": "Oakland",
+  "lat": 37.790965,
+  "lng": -122.239987,
+  "isNew": true,
+  "is247": false,
+  "worker": false,
+  "boxes": [
+   {
+    "where": "Inside food pantry",
+    "hours": "Mon–Fri 9am–5:30pm"
+   }
+  ]
+ },
+ {
+  "name": "Trybe: SAP Courts",
+  "addr": "18th Ave & Foothill Blvd, Oakland, CA 94606",
+  "city": "Oakland",
+  "lat": 37.7855,
+  "lng": -122.2395,
+  "isNew": true,
+  "is247": false,
+  "worker": false,
+  "boxes": [
+   {
+    "where": "On the court / outside",
+    "hours": "Mon–Fri 9am–6:30pm"
+   }
+  ]
+ },
+ {
+  "name": "Trybe: Clinton Park",
+  "addr": "655 International Blvd, Oakland, CA 94606",
+  "city": "Oakland",
+  "lat": 37.794597,
+  "lng": -122.252606,
+  "isNew": true,
+  "is247": false,
+  "worker": false,
+  "boxes": [
+   {
+    "where": "In lobby",
+    "hours": "Mon–Fri 9am–6:30pm"
+   }
+  ]
+ },
+ {
+  "name": "Trybe: E. 15th Garden",
+  "addr": "2222 E. 15th St, Oakland, CA 94606",
+  "city": "Oakland",
+  "lat": 37.785142,
+  "lng": -122.236564,
+  "isNew": true,
+  "is247": false,
+  "worker": false,
+  "boxes": [
+   {
+    "where": "Inside of garden",
+    "hours": "Mon–Fri 9am–5pm"
+   }
+  ]
+ },
+ {
+  "name": "Dublin Police Services",
+  "addr": "6361 Clark Ave, Dublin, CA 94568",
+  "city": "Dublin",
+  "lat": 37.704649,
+  "lng": -121.920349,
+  "isNew": true,
+  "is247": false,
+  "worker": false,
+  "boxes": [
+   {
+    "where": "Lobby",
+    "hours": "Mon–Fri 8am–5pm (closed weekends, but an officer is on site if you need support)"
+   }
+  ]
+ },
+ {
+  "name": "Berkeley Public Library: North Branch",
+  "addr": "1170 The Alameda, Berkeley, CA 94701",
+  "city": "Berkeley",
+  "lat": 37.885456,
+  "lng": -122.275454,
+  "isNew": false,
+  "is247": true,
+  "worker": false,
+  "boxes": [
+   {
+    "where": "Outside of library",
+    "hours": "24/7"
+   }
+  ]
+ },
+ {
+  "name": "Berkeley Public Library: Tarea Hall Pittman Branch",
+  "addr": "1901 Russell St, Berkeley, CA 94703",
+  "city": "Berkeley",
+  "lat": 37.856408,
+  "lng": -122.271037,
+  "isNew": false,
+  "is247": true,
+  "worker": false,
+  "boxes": [
+   {
+    "where": "Outside of library",
+    "hours": "24/7"
+   }
+  ]
+ },
+ {
+  "name": "Berkeley Public Library: Claremont Branch",
+  "addr": "2940 Benvenue Ave, Berkeley, CA 94705",
+  "city": "Berkeley",
+  "lat": 37.856613,
+  "lng": -122.254357,
+  "isNew": false,
+  "is247": true,
+  "worker": false,
+  "boxes": [
+   {
+    "where": "Outside of library",
+    "hours": "24/7"
+   }
+  ]
+ },
+ {
+  "name": "Berkeley Public Library: West Branch",
+  "addr": "1125 University Ave, Berkeley, CA 94702",
+  "city": "Berkeley",
+  "lat": 37.869562,
+  "lng": -122.290914,
+  "isNew": false,
+  "is247": true,
+  "worker": false,
+  "boxes": [
+   {
+    "where": "Outside of library",
+    "hours": "24/7"
+   }
+  ]
+ },
+ {
+  "name": "St. Vincent de Paul: San Pablo Ave",
+  "addr": "2272 San Pablo Ave, Oakland, CA 94612",
+  "city": "Oakland",
+  "lat": 37.813125,
+  "lng": -122.273932,
+  "isNew": false,
+  "is247": true,
+  "worker": false,
+  "boxes": [
+   {
+    "where": "Outside of entrance",
+    "hours": "24/7"
+   },
+   {
+    "where": "Inside of lobby",
+    "hours": "Tue–Sat 9am–3pm"
+   }
+  ]
+ },
+ {
+  "name": "St. Vincent de Paul: 23rd St",
+  "addr": "675 23rd St, Oakland, CA 94612",
+  "city": "Oakland",
+  "lat": 37.813417,
+  "lng": -122.273294,
+  "isNew": false,
+  "is247": true,
+  "worker": false,
+  "boxes": [
+   {
+    "where": "Outside of entrance",
+    "hours": "24/7"
+   },
+   {
+    "where": "Inside of shelter",
+    "hours": "Every day 5:30pm–7am"
+   }
+  ]
+ },
+ {
+  "name": "Kaiser Permanente: Oakland Emergency Dept.",
+  "addr": "3600 Broadway, Oakland, CA 94611",
+  "city": "Oakland",
+  "lat": 37.823357,
+  "lng": -122.259195,
+  "isNew": true,
+  "is247": true,
+  "worker": false,
+  "boxes": [
+   {
+    "where": "Inside double doors, Emergency Dept. entrance",
+    "hours": "24/7"
+   }
+  ]
+ },
+ {
+  "name": "Tri-Valley Haven: Pantry",
+  "addr": "150 N. L St, Livermore, CA 94550",
+  "city": "Livermore",
+  "lat": 37.683662,
+  "lng": -121.772359,
+  "isNew": true,
+  "is247": false,
+  "worker": false,
+  "boxes": [
+   {
+    "where": "Inside food pantry",
+    "hours": "Mon–Thu 1–5pm · Fri & Sat 12–4pm"
+   }
+  ]
+ },
+ {
+  "name": "Highland Hospital",
+  "addr": "1411 E. 31st St, Oakland, CA 94602",
+  "city": "Oakland",
+  "lat": 37.798902,
+  "lng": -122.232134,
+  "isNew": false,
+  "is247": true,
+  "worker": false,
+  "boxes": [
+   {
+    "where": "Outside Emergency Department",
+    "hours": "24/7"
+   },
+   {
+    "where": "K3 (Pharmacy)",
+    "hours": "24/7"
+   },
+   {
+    "where": "K6 – waiting area in front of elevators",
+    "hours": "24/7"
+   },
+   {
+    "where": "K7 – waiting area in front of elevators",
+    "hours": "24/7"
+   },
+   {
+    "where": "Bridge Clinic – outside",
+    "hours": "24/7"
+   },
+   {
+    "where": "Bridge Clinic – inside",
+    "hours": "Mon–Fri 9am–5pm"
+   },
+   {
+    "where": "Dental Clinic – outside of clinic",
+    "hours": "24/7"
+   },
+   {
+    "where": "Road to Recovery – in lobby",
+    "hours": "24/7"
+   }
+  ]
+ },
+ {
+  "name": "San Leandro Hospital",
+  "addr": "13855 E. 14th St, San Leandro, CA 94578",
+  "city": "San Leandro",
+  "lat": 37.714514,
+  "lng": -122.141877,
+  "isNew": true,
+  "is247": true,
+  "worker": false,
+  "boxes": [
+   {
+    "where": "Inside double doors of Emergency Department",
+    "hours": "24/7"
+   },
+   {
+    "where": "Inside front lobby",
+    "hours": "24/7"
+   }
+  ]
+ },
+ {
+  "name": "Eastmont Wellness Center",
+  "addr": "6955 Foothill Blvd, Oakland, CA 94605",
+  "city": "Oakland",
+  "lat": 37.769319,
+  "lng": -122.174168,
+  "isNew": true,
+  "is247": true,
+  "worker": false,
+  "boxes": [
+   {
+    "where": "In lobby",
+    "hours": "24/7"
+   }
+  ]
+ },
+ {
+  "name": "Alameda Hospital",
+  "addr": "2070 Clinton Ave, Alameda, CA 94501",
+  "city": "Alameda",
+  "lat": 37.762888,
+  "lng": -122.254178,
+  "isNew": false,
+  "is247": true,
+  "worker": false,
+  "boxes": [
+   {
+    "where": "Outside Emergency Department",
+    "hours": "24/7"
+   }
+  ]
+ },
+ {
+  "name": "Hayward Wellness",
+  "addr": "664 Southland Mall, Hayward, CA 94545",
+  "city": "Hayward",
+  "lat": 37.65159,
+  "lng": -122.100322,
+  "isNew": true,
+  "is247": false,
+  "worker": false,
+  "boxes": [
+   {
+    "where": "In waiting area lobby",
+    "hours": "Mon–Thu 8am–3:45pm · Fri 8am–5pm"
+   }
+  ]
+ },
+ {
+  "name": "St. Rose Hospital",
+  "addr": "27200 Calaroga Ave, Hayward, CA 94544",
+  "city": "Hayward",
+  "lat": 37.634595,
+  "lng": -122.089706,
+  "isNew": true,
+  "is247": true,
+  "worker": false,
+  "boxes": [
+   {
+    "where": "Front entrance, inside double doors",
+    "hours": "24/7"
+   }
+  ]
+ },
+ {
+  "name": "Marina Wellness",
+  "addr": "815 Atlantic Ave, Suite 100, Alameda, CA 94501",
+  "city": "Alameda",
+  "lat": 37.780764,
+  "lng": -122.271324,
+  "isNew": true,
+  "is247": false,
+  "worker": false,
+  "boxes": [
+   {
+    "where": "In waiting room / lobby",
+    "hours": "Mon–Fri 8am–5pm"
+   }
+  ]
+ },
+ {
+  "name": "Newark Wellness",
+  "addr": "6066 Civic Terrace Ave, Newark, CA 94560",
+  "city": "Newark",
+  "lat": 37.536241,
+  "lng": -122.028438,
+  "isNew": true,
+  "is247": false,
+  "worker": false,
+  "boxes": [
+   {
+    "where": "In waiting room / lobby",
+    "hours": "Mon–Fri 8:30am–5pm"
+   }
+  ]
+ }
 ];
 
-const map = L.map('map', {scrollWheelZoom:true}).setView([37.76,-122.12], 10.4);
+const map = L.map('map', {scrollWheelZoom:true, zoomSnap:0.25, zoomDelta:0.5}).setView([37.76,-122.12], 10.4);
 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
   maxZoom:19,
   attribution:'&copy; OpenStreetMap contributors'
@@ -265,43 +1527,89 @@ const naloxoneIcon = L.divIcon({
   iconAnchor:[13,26],
   popupAnchor:[0,-24]
 });
+const naloxoneIcon247 = L.divIcon({
+  className:'',
+  html:`<div style="
+      width:26px;height:26px;border-radius:50% 50% 50% 0;
+      background:linear-gradient(135deg,#1F7A4D,#2FA36B);
+      transform:rotate(-45deg);
+      box-shadow:0 2px 5px rgba(43,18,64,0.4);
+      display:flex;align-items:center;justify-content:center;
+      border:2px solid #fff;">
+      <div style="transform:rotate(45deg);width:8px;height:8px;background:#fff;border-radius:50%;"></div>
+    </div>`,
+  iconSize:[26,26],
+  iconAnchor:[13,26],
+  popupAnchor:[0,-24]
+});
 
 const markers = [];
 const listEl = document.getElementById('siteList');
 const countEl = document.getElementById('countLabel');
 
 sites.forEach((s, i) => {
-  const marker = L.marker([s.lat, s.lng], {icon: naloxoneIcon}).addTo(map);
+  const icon = s.is247 ? naloxoneIcon247 : naloxoneIcon;
+  const marker = L.marker([s.lat, s.lng], {icon}).addTo(map);
   const gmaps = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(s.addr);
+  const badges = (s.is247 ? '<span class="site-tag tag-247">24/7</span>' : '')
+    + (s.worker ? '<span class="site-tag tag-worker">Ask staff for access</span>' : '')
+    + (s.isNew ? '<span class="site-tag tag-new">New</span>' : '');
+  const boxes = '<ul class="box-list">' + s.boxes.map(b => {
+    const is247 = b.hours === '24/7';
+    return '<li>' + (b.where ? b.where + ' — ' : '') + '<span class="' + (is247 ? 'h247' : '') + '">' + (b.hours || 'Hours not listed') + '</span></li>';
+  }).join('') + '</ul>';
+  const staffNote = s.worker ? '<div class="footnote">Open 24/7, but ask a worker for access to the NSB.</div>' : '';
   marker.bindPopup(`
     <div class="popup-title">${s.name}</div>
     <div class="popup-addr">${s.addr}</div>
-    <div class="popup-note">${s.note}</div>
+    <div class="badges" style="margin:0 0 4px">${badges}</div>
+    ${boxes}${staffNote}
     <a class="popup-link" href="${gmaps}" target="_blank" rel="noopener">Get Directions →</a>
-  `);
+  `, {maxWidth:280, minWidth:200, maxHeight:Math.round(window.innerHeight*0.45), autoPanPadding:[16,16]});
   markers.push({marker, ...s});
 
   const card = document.createElement('div');
   card.className = 'site-card';
   card.dataset.city = s.city;
+  card.dataset.is247 = s.is247 ? '1' : '0';
+  card.dataset.isNew = s.isNew ? '1' : '0';
   card.dataset.search = (s.name + " " + s.addr + " " + s.city).toLowerCase();
   card.innerHTML = `
     <div class="site-name">${s.name}</div>
     <div class="site-addr">${s.addr}</div>
-    <span class="site-tag">${s.city}</span>
+    <div class="badges"><span class="site-tag">${s.city}</span>${badges}</div>
   `;
   card.addEventListener('click', () => {
+    if (window.matchMedia('(max-width:900px)').matches) {
+      document.getElementById('map').scrollIntoView({behavior:'smooth', block:'start'});
+    }
     map.setView([s.lat, s.lng], 15, {animate:true});
     marker.openPopup();
   });
   listEl.appendChild(card);
 });
 
+function fitToVisible(){
+  const pts = markers.filter(m => map.hasLayer(m.marker)).map(m => [m.lat, m.lng]);
+  if(!pts.length) return;
+  if(pts.length === 1) map.setView(pts[0], 15);
+  else map.fitBounds(pts, {padding:[45,45], maxZoom:14});
+}
+
 function updateCount(){
   const visible = document.querySelectorAll('.site-card:not(.hidden)').length;
   countEl.textContent = visible + " of " + sites.length + " sites shown";
 }
 updateCount();
+
+function matches(f, d){
+  if(f==='all') return true;
+  if(f==='__247') return d.is247==='1';
+  if(f==='__new') return d.isNew==='1';
+  return d.city===f;
+}
+
+setTimeout(fitToVisible, 0);
 
 // City filter
 document.querySelectorAll('.filter-btn').forEach(btn => {
@@ -310,15 +1618,16 @@ document.querySelectorAll('.filter-btn').forEach(btn => {
     btn.classList.add('active');
     const city = btn.dataset.city;
     document.querySelectorAll('.site-card').forEach(card => {
-      card.classList.toggle('hidden', city !== 'all' && card.dataset.city !== city);
+      card.classList.toggle('hidden', !matches(city, card.dataset));
     });
     markers.forEach(m => {
-      const show = city === 'all' || m.city === city;
+      const show = matches(city, {city:m.city,is247:m.is247?'1':'0',isNew:m.isNew?'1':'0'});
       if(show){ if(!map.hasLayer(m.marker)) m.marker.addTo(map); }
       else { if(map.hasLayer(m.marker)) map.removeLayer(m.marker); }
     });
     document.getElementById('searchBox').value = '';
     updateCount();
+    fitToVisible();
   });
 });
 
@@ -335,6 +1644,13 @@ document.getElementById('searchBox').addEventListener('input', (e) => {
   });
   updateCount();
 });
+
+// Keep the map sized correctly on rotation / resize (phones, iPads)
+let rz; function fixMap(){ clearTimeout(rz); rz=setTimeout(()=>{ map.invalidateSize(); fitToVisible(); }, 150); }
+window.addEventListener('resize', fixMap);
+window.addEventListener('orientationchange', fixMap);
+window.addEventListener('load', fixMap);
+setTimeout(fixMap, 400);
 </script>
 </body>
 </html>
